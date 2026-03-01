@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Merger</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PDF Merger</h1>
+      <p>Upload PDF files, arrange them in order, and merge into one.</p>
+    </header>
+
+    <div id="drop-zone" class="drop-zone">
+      <div class="drop-icon">&#128196;</div>
+      <p>Drag & drop PDF files here</p>
+      <p class="sub">or</p>
+      <label class="btn btn-outline" for="file-input">Browse Files</label>
+      <input type="file" id="file-input" multiple accept=".pdf" hidden>
+    </div>
+
+    <section id="file-list-section" class="file-list-section hidden">
+      <div class="list-header">
+        <h2>Files <span id="file-count" class="badge">0</span></h2>
+        <button class="btn btn-ghost" id="clear-btn">Clear all</button>
+      </div>
+      <ul id="file-list" class="file-list"></ul>
+    </section>
+
+    <section id="merge-section" class="merge-section hidden">
+      <div class="output-row">
+        <label for="output-name">Output filename</label>
+        <input type="text" id="output-name" placeholder="merged.pdf" value="merged">
+      </div>
+      <button class="btn btn-primary" id="merge-btn">Merge PDFs</button>
+    </section>
+
+    <div id="status" class="status hidden"></div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
